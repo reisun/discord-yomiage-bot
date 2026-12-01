@@ -9,7 +9,7 @@ Windows版Ollamaを推論サーバーとして使わず、Docker Desktop内のOl
 ## 構成
 
 - `compose.ollama-dxg.yml` は独立したComposeプロジェクト `yomiage-ollama-dxg-test`。通常の `docker-compose.yml` と結合しない。
-- `experiments/ollama-dxg/Dockerfile` はWindowsと同じOllama 0.40.16のROCm版をdigest固定で使用。公式ROCDXG v1.2.2のdebをSHA256検証し、イメージ内だけに展開する。
+- `docker/ollama/Dockerfile` はWindowsと同じOllama 0.40.16のROCm版をdigest固定で使用。公式ROCDXG v1.2.2のdebをSHA256検証し、イメージ内だけに展開する。
 - ROCm 7.2バックエンド＋`HSA_ENABLE_DXG_DETECTION=1`。`/dev/dxg` とread-onlyのDXCoreライブラリだけを渡す。`/dev/kfd`、`/dev/dri`、privileged、`--gpus all` は使用しない。
 - 独立volume `yomiage-ollama-dxg-test_models` にモデルをpullし、本番モデル領域はマウントしない。
 - APIはホストの `127.0.0.1:11435` 限定。benchmarkは同じ専用Composeネットワークから `http://ollama:11434` に接続する。Discordのsecretや本番 `.env` は読み込まない。
