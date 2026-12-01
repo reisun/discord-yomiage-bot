@@ -121,7 +121,7 @@ class OllamaClient:
         model: str | None = None,
         api_mode: str | None = None,
     ):
-        self.host = (host or os.environ.get("OLLAMA_HOST", "http://host.docker.internal:11434")).rstrip("/")
+        self.host = (host or os.environ.get("OLLAMA_HOST", "http://ollama:11434")).rstrip("/")
         self.api_mode = api_mode if api_mode is not None else os.environ.get("OLLAMA_API_MODE", "systemone")
         if self.api_mode not in {"generate", "systemone"}:
             raise ValueError("OLLAMA_API_MODE must be generate or systemone")

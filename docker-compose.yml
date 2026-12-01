@@ -8,10 +8,57 @@ services:
   bot:
     build: .
     depends_on:
-      - voicevox-engine
+      voicevox-engine:
+        condition: service_started
+      ollama-init:
+        condition: service_completed_successfully
     env_file:
       - .env
     environment:
       - VOICEVOX_HOST=http://voicevox-engine:50021
-      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://ollama:11434}
     restart: unless-stopped
+
+  ollama:
+    image: discord-yomiage-ollama:0.40.16-dxg
+    build:
+      context: docker/ollama
+    devices:
+      - /dev/dxg:/dev/dxg
+    volumes:
+      - type: bind
+        source: /usr/lib/wsl/lib/libdxcore.so
+        target: /usr/lib/libdxcore.so
+        read_only: true
+        bind:
+          create_host_path: false
+      - ollama-models:/root/.ollama
+    environment:
+      HSA_ENABLE_DXG_DETECTION: "1"
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_CONTEXT_LENGTH: "8192"
+      OLLAMA_KEEP_ALIVE: "10m"
+    healthcheck:
+      test: [CMD, ollama, list]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  ollama-init:
+    image: discord-yomiage-ollama:0.40.16-dxg
+    pull_policy: never
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-tev1:0.8b}
+    entrypoint: [/bin/sh, -c]
+    command:
+      - ollama show "$${OLLAMA_MODEL}" >/dev/null 2>&1 || ollama pull "$${OLLAMA_MODEL}"
+    restart: "no"
+
+volumes:
+  ollama-models:

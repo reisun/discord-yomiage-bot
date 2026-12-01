@@ -5,15 +5,15 @@ Discord テキストチャンネルのメッセージを VOICEVOX で音声合�
 ## セットアップ
 
 1. `.env.example` を `.env` にコピーし、`DISCORD_TOKEN` を設定
-2. ホスト側の Ollama を起動し、使用するモデルを用意する
-3. Ollama 0.35以降で `ollama pull tev1:0.8b` を実行し、`.env` の `OLLAMA_API_MODE=systemone` と `OLLAMA_MODEL=tev1:0.8b` を設定する
-4. `docker compose up -d --build` で起動
+2. Docker DesktopのWSLバックエンドで `/dev/dxg` と `/usr/lib/wsl/lib/libdxcore.so` があることを確認する（RX 9070 XT）
+3. `.env` の `OLLAMA_HOST=http://ollama:11434`、`OLLAMA_API_MODE=systemone`、`OLLAMA_MODEL=tev1:0.8b` を設定する
+4. `docker compose up -d --build` で起動。Ollamaが正常になるまで待ち、初回はモデルを自動取得してからBotを起動する
 
 ## Ollama 接続
 
-bot は Docker Desktop の `http://host.docker.internal:11434` からホスト側の Ollama に直接接続します。`OLLAMA_HOST` を `.env` に設定すると接続先を変更できます。内部プロキシや共有の `llm-network` は不要です。
+Bot・VOICEVOX・Ollamaを同じComposeの別サービスとして起動します。Botは `http://ollama:11434` に接続し、Windows版Ollamaは不要です。OllamaのAPIポートはホストに公開しません。モデルは専用volumeに保持し、既存モデルがあれば起動時の再ダウンロードはしません。
 
-Ollama の `/api/version` と `/api/tags` に bot コンテナから到達できることを確認してください。Ollama 側は Docker からの接続を受け付ける設定が必要です。自動判定では `/v1/systemone` に「ノーマル」を含むスタイル候補を渡し、候補内の回答だけを採用します。モデル未導入、接続失敗、不正出力、0.75秒タイムアウト時は通常の読み上げスタイルに戻ります。ユーザーが明示したスタイルは優先します。
+自動判定は `/v1/systemone` に「ノーマル」を含む候補を渡し、通信失敗・不正出力・0.75秒タイムアウト時は通常スタイルへ戻ります。明示したスタイルは優先します。接続先は `.env` の `OLLAMA_HOST` で上書きできます。
 
 従来の Qwen を使う場合は `OLLAMA_API_MODE=generate` と `OLLAMA_MODEL=qwen3.5:2b` を設定すると `/api/generate` に切り替わります。`OLLAMA_MODEL` 未指定時は、`systemone` では `tev1:0.8b`、`generate` では `qwen3.5:2b` を使います。
 

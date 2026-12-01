@@ -3,7 +3,7 @@ name: yomiage-ollama-dxg-test
 services:
   ollama:
     build:
-      context: experiments/ollama-dxg
+      context: docker/ollama
     devices:
       - /dev/dxg:/dev/dxg
     volumes:
