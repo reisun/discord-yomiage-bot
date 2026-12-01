@@ -1,0 +1,2634 @@
+{
+  "started_at": "2026-12-01T10:29:07.223142+00:00",
+  "fixture_sha256": "e37da4ef89892b319fba1cbebfcffaedb36e1cc016edbad3a3ec53184e5e387b",
+  "seed": 20261003,
+  "repeats": 2,
+  "inference_timeout_seconds": 0.75,
+  "host": "http://host.docker.internal:11434",
+  "metadata_before": {
+    "version": {
+      "version": "0.40.16"
+    },
+    "tags": {
+      "models": [
+        {
+          "name": "tev1:4b",
+          "model": "tev1:4b",
+          "modified_at": "2026-10-17T05:50:50.8493389+09:00",
+          "size": 4610594686,
+          "digest": "7954dce22bc6c29c3b119656207681d12cb34434fed7caa086bfbc919bef0740",
+          "details": {
+            "parent_model": "tev1:4b-q8_0",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "4.3B",
+            "quantization_level": "Q8_0",
+            "context_length": 262144,
+            "embedding_length": 2560,
+            "runner": "llamacpp"
+          },
+          "capabilities": [
+            "decision"
+          ]
+        },
+        {
+          "name": "tev1:0.8b",
+          "model": "tev1:0.8b",
+          "modified_at": "2026-10-17T05:46:22.8904677+09:00",
+          "size": 833606657,
+          "digest": "abc31fdb0bf52506cc47091145ac19c4cfb509b73a6841789324f9e32200c099",
+          "details": {
+            "parent_model": "tev1:0.8b-q8_0",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "772.85M",
+            "quantization_level": "Q8_0",
+            "context_length": 262144,
+            "embedding_length": 1024,
+            "runner": "llamacpp"
+          },
+          "capabilities": [
+            "decision"
+          ]
+        },
+        {
+          "name": "qwen3.5:2b",
+          "model": "qwen3.5:2b",
+          "modified_at": "2026-10-03T20:54:02.1965213+09:00",
+          "size": 2741192820,
+          "digest": "324d162be6ca5629ae4517c8710434d0bd2d665bc94dbad46e9af8fbf8a2f0df",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "2.3B",
+            "quantization_level": "Q8_0",
+            "context_length": 262144,
+            "embedding_length": 2048,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ]
+        },
+        {
+          "name": "llama3.2:1b",
+          "model": "llama3.2:1b",
+          "modified_at": "2026-05-04T18:42:39.4706069+09:00",
+          "size": 1321098329,
+          "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "1.2B",
+            "quantization_level": "Q8_0",
+            "context_length": 131072,
+            "embedding_length": 2048,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "tools"
+          ]
+        },
+        {
+          "name": "qwen3-vl:4b",
+          "model": "qwen3-vl:4b",
+          "modified_at": "2026-05-04T14:28:17.8784699+09:00",
+          "size": 3295636135,
+          "digest": "1343d82ebee38e26a4dd6b0180b915eb91550184e67c505dea97509571c8f683",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3vl",
+            "families": [
+              "qwen3vl"
+            ],
+            "parameter_size": "4.4B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 262144,
+            "embedding_length": 2560,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ]
+        }
+      ]
+    },
+    "ps": {
+      "models": [
+        {
+          "name": "tev1:0.8b",
+          "model": "tev1:0.8b",
+          "size": 1305655377,
+          "digest": "abc31fdb0bf52506cc47091145ac19c4cfb509b73a6841789324f9e32200c099",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "772.85M",
+            "quantization_level": "Q8_0"
+          },
+          "expires_at": "2026-12-01T19:37:05.7471169+09:00",
+          "size_vram": 1305655377,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "model": "tev1:0.8b",
+      "api_mode": "systemone",
+      "warmup_seconds": 0.04020892805419862,
+      "summary": {
+        "count": 96,
+        "agreement_rate": 0.9166666666666666,
+        "valid_rate": 1.0,
+        "within_budget_rate": 1.0,
+        "latency_seconds": {
+          "p50": 0.03789377701468766,
+          "p95": 0.04814103106036782,
+          "max": 0.05178327695466578
+        }
+      },
+      "groups": {
+        "emotion": {
+          "count": 48,
+          "agreement_rate": 1.0,
+          "valid_rate": 1.0,
+          "within_budget_rate": 1.0,
+          "latency_seconds": {
+            "p50": 0.03396608505863696,
+            "p95": 0.0437746848911047,
+            "max": 0.04814103106036782
+          }
+        },
+        "zundamon": {
+          "count": 48,
+          "agreement_rate": 0.8333333333333334,
+          "valid_rate": 1.0,
+          "within_budget_rate": 1.0,
+          "latency_seconds": {
+            "p50": 0.03883447253610939,
+            "p95": 0.04883746290579438,
+            "max": 0.05178327695466578
+          }
+        }
+      },
+      "labels": {
+        "emotion": {
+          "おどろき": {
+            "count": 8,
+            "agreement_rate": 1.0,
+            "valid_rate": 1.0,
+            "within_budget_rate": 1.0,
+            "latency_seconds": {
+              "p50": 0.03338689496740699,
+              "p95": 0.04814103106036782,
+              "max": 0.04814103106036782
+            }
+          },
+          "こわがり": {
+            "count": 8,
+            "agreement_rate": 1.0,
+            "valid_rate": 1.0,
+            "within_budget_rate": 1.0,
+            "latency_seconds": {
+              "p50": 0.03424950409680605,
+              "p95": 0.04584624199196696,
+              "max": 0.04584624199196696
+            }
+          },
+          "ノーマル": {
+            "count": 8,
+            "agreement_rate": 1.0,
+            "valid_rate": 1.0,
+            "within_budget_rate": 1.0,
+            "latency_seconds": {
+              "p50": 0.03379712696187198,
+              "p95": 0.03421891503967345,
+              "max": 0.03421891503967345
+            }
+          },
+          "喜び": {
+            "count": 8,
+            "agreement_rate": 1.0,
+            "valid_rate": 1.0,
+            "within_budget_rate": 1.0,
+            "latency_seconds": {
+              "p50": 0.03388385637663305,
+              "p95": 0.0434838340152055,
+              "max": 0.0434838340152055
+            }
+          },
+          "怒り": {
+            "count": 8,
+            "agreement_rate": 1.0,
+            "valid_rate": 1.0,
+            "within_budget_rate": 1.0,
+            "latency_seconds": {
+              "p50": 0.03401462244801223,
+              "p95": 0.0437746848911047,
+              "max": 0.0437746848911047
+            }
+          },
+          "悲しみ": {
+            "count": 8,
+            "agreement_rate": 1.0,
+            "valid_rate": 1.0,
+            "within_budget_rate": 1.0,
+            "latency_seconds": {
+              "p50": 0.03427576436661184,
+              "p95": 0.03535711904987693,
+              "max": 0.03535711904987693
+            }
+          }
+        },
+        "zundamon": {
+          "あまあま": {
+            "count": 6,
+            "agreement_rate": 1.0,
+            "valid_rate": 1.0,
+            "within_budget_rate": 1.0,
+            "latency_seconds": {
+              "p50": 0.03893378656357527,
+              "p95": 0.044337606988847256,
+              "max": 0.044337606988847256
+            }
+          },
+          "ささやき": {
+            "count": 6,
+            "agreement_rate": 0.5,
+            "valid_rate": 1.0,
+            "within_budget_rate": 1.0,
+            "latency_seconds": {
+              "p50": 0.04034306947141886,
+              "p95": 0.0488186648581177,
+              "max": 0.0488186648581177
+            }
+          },
+          "なみだめ": {
+            "count": 6,
+            "agreement_rate": 1.0,
+            "valid_rate": 1.0,
+            "within_budget_rate": 1.0,
+            "latency_seconds": {
+              "p50": 0.038891957490704954,
+              "p95": 0.04192909807898104,
+              "max": 0.04192909807898104
+            }
+          },
+          "セクシー": {
+            "count": 6,
+            "agreement_rate": 0.5,
+            "valid_rate": 1.0,
+            "within_budget_rate": 1.0,
+            "latency_seconds": {
+              "p50": 0.038904809509404004,
+              "p95": 0.04390730010345578,
+              "max": 0.04390730010345578
+            }
+          },
+          "ツンツン": {
+            "count": 6,
+            "agreement_rate": 0.6666666666666666,
+            "valid_rate": 1.0,
+            "within_budget_rate": 1.0,
+            "latency_seconds": {
+              "p50": 0.03880692052189261,
+              "p95": 0.04883746290579438,
+              "max": 0.04883746290579438
+            }
+          },
+          "ノーマル": {
+            "count": 6,
+            "agreement_rate": 1.0,
+            "valid_rate": 1.0,
+            "within_budget_rate": 1.0,
+            "latency_seconds": {
+              "p50": 0.03794698498677462,
+              "p95": 0.05178327695466578,
+              "max": 0.05178327695466578
+            }
+          },
+          "ヒソヒソ": {
+            "count": 6,
+            "agreement_rate": 1.0,
+            "valid_rate": 1.0,
+            "within_budget_rate": 1.0,
+            "latency_seconds": {
+              "p50": 0.042091948562301695,
+              "p95": 0.049203222151845694,
+              "max": 0.049203222151845694
+            }
+          },
+          "ヘロヘロ": {
+            "count": 6,
+            "agreement_rate": 1.0,
+            "valid_rate": 1.0,
+            "within_budget_rate": 1.0,
+            "latency_seconds": {
+              "p50": 0.04159561253618449,
+              "p95": 0.047447737073525786,
+              "max": 0.047447737073525786
+            }
+          }
+        }
+      },
+      "metadata_after": {
+        "version": {
+          "version": "0.40.16"
+        },
+        "tags": {
+          "models": [
+            {
+              "name": "tev1:4b",
+              "model": "tev1:4b",
+              "modified_at": "2026-10-17T05:50:50.8493389+09:00",
+              "size": 4610594686,
+              "digest": "7954dce22bc6c29c3b119656207681d12cb34434fed7caa086bfbc919bef0740",
+              "details": {
+                "parent_model": "tev1:4b-q8_0",
+                "format": "gguf",
+                "family": "qwen35",
+                "families": [
+                  "qwen35"
+                ],
+                "parameter_size": "4.3B",
+                "quantization_level": "Q8_0",
+                "context_length": 262144,
+                "embedding_length": 2560,
+                "runner": "llamacpp"
+              },
+              "capabilities": [
+                "decision"
+              ]
+            },
+            {
+              "name": "tev1:0.8b",
+              "model": "tev1:0.8b",
+              "modified_at": "2026-10-17T05:46:22.8904677+09:00",
+              "size": 833606657,
+              "digest": "abc31fdb0bf52506cc47091145ac19c4cfb509b73a6841789324f9e32200c099",
+              "details": {
+                "parent_model": "tev1:0.8b-q8_0",
+                "format": "gguf",
+                "family": "qwen35",
+                "families": [
+                  "qwen35"
+                ],
+                "parameter_size": "772.85M",
+                "quantization_level": "Q8_0",
+                "context_length": 262144,
+                "embedding_length": 1024,
+                "runner": "llamacpp"
+              },
+              "capabilities": [
+                "decision"
+              ]
+            },
+            {
+              "name": "qwen3.5:2b",
+              "model": "qwen3.5:2b",
+              "modified_at": "2026-10-03T20:54:02.1965213+09:00",
+              "size": 2741192820,
+              "digest": "324d162be6ca5629ae4517c8710434d0bd2d665bc94dbad46e9af8fbf8a2f0df",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen35",
+                "families": [
+                  "qwen35"
+                ],
+                "parameter_size": "2.3B",
+                "quantization_level": "Q8_0",
+                "context_length": 262144,
+                "embedding_length": 2048,
+                "runner": "ggml"
+              },
+              "capabilities": [
+                "completion",
+                "vision",
+                "tools",
+                "thinking"
+              ]
+            },
+            {
+              "name": "llama3.2:1b",
+              "model": "llama3.2:1b",
+              "modified_at": "2026-05-04T18:42:39.4706069+09:00",
+              "size": 1321098329,
+              "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "llama",
+                "families": [
+                  "llama"
+                ],
+                "parameter_size": "1.2B",
+                "quantization_level": "Q8_0",
+                "context_length": 131072,
+                "embedding_length": 2048,
+                "runner": "ggml"
+              },
+              "capabilities": [
+                "completion",
+                "tools"
+              ]
+            },
+            {
+              "name": "qwen3-vl:4b",
+              "model": "qwen3-vl:4b",
+              "modified_at": "2026-05-04T14:28:17.8784699+09:00",
+              "size": 3295636135,
+              "digest": "1343d82ebee38e26a4dd6b0180b915eb91550184e67c505dea97509571c8f683",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3vl",
+                "families": [
+                  "qwen3vl"
+                ],
+                "parameter_size": "4.4B",
+                "quantization_level": "Q4_K_M",
+                "context_length": 262144,
+                "embedding_length": 2560,
+                "runner": "ggml"
+              },
+              "capabilities": [
+                "completion",
+                "vision",
+                "tools",
+                "thinking"
+              ]
+            }
+          ]
+        },
+        "ps": {
+          "models": [
+            {
+              "name": "tev1:0.8b",
+              "model": "tev1:0.8b",
+              "size": 1305655377,
+              "digest": "abc31fdb0bf52506cc47091145ac19c4cfb509b73a6841789324f9e32200c099",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen35",
+                "families": [
+                  "qwen35"
+                ],
+                "parameter_size": "772.85M",
+                "quantization_level": "Q8_0"
+              },
+              "expires_at": "2026-12-01T19:39:10.3652814+09:00",
+              "size_vram": 1305655377,
+              "context_length": 8192,
+              "runner": "llamacpp"
+            }
+          ]
+        }
+      },
+      "rows": [
+        {
+          "id": "zundamon-14",
+          "group": "zundamon",
+          "label": "ささやき",
+          "repeat": 1,
+          "text": "静かな夜だね。耳元でそっと、おやすみなさい。",
+          "choices": [
+            "ノーマル",
+            "ヒソヒソ",
+            "ヘロヘロ",
+            "なみだめ",
+            "あまあま",
+            "セクシー",
+            "ツンツン",
+            "ささやき"
+          ],
+          "acceptable": [
+            "ささやき"
+          ],
+          "selected": "ノーマル",
+          "agrees": false,
+          "elapsed_seconds": 0.04768558498471975
+        },
+        {
+          "id": "zundamon-23",
+          "group": "zundamon",
+          "label": "なみだめ",
+          "repeat": 1,
+          "text": "みんなの優しさが嬉しくて、涙が出そう。でもまだこらえてる。",
+          "choices": [
+            "ささやき",
+            "ノーマル",
+            "セクシー",
+            "なみだめ",
+            "ツンツン",
+            "あまあま",
+            "ヒソヒソ",
+            "ヘロヘロ"
+          ],
+          "acceptable": [
+            "なみだめ"
+          ],
+          "selected": "なみだめ",
+          "agrees": true,
+          "elapsed_seconds": 0.04192909807898104
+        },
+        {
+          "id": "emotion-12",
+          "group": "emotion",
+          "label": "悲しみ",
+          "repeat": 1,
+          "text": "努力したのに夢がかなわなくて、悲しくてたまらない。",
+          "choices": [
+            "こわがり",
+            "怒り",
+            "悲しみ",
+            "おどろき",
+            "ノーマル",
+            "喜び"
+          ],
+          "acceptable": [
+            "悲しみ"
+          ],
+          "selected": "悲しみ",
+          "agrees": true,
+          "elapsed_seconds": 0.033937012078240514
+        },
+        {
+          "id": "emotion-24",
+          "group": "emotion",
+          "label": "こわがり",
+          "repeat": 1,
+          "text": "あの大きな犬がうなっている。怖くて近づけない。",
+          "choices": [
+            "悲しみ",
+            "こわがり",
+            "ノーマル",
+            "怒り",
+            "喜び",
+            "おどろき"
+          ],
+          "acceptable": [
+            "こわがり"
+          ],
+          "selected": "こわがり",
+          "agrees": true,
+          "elapsed_seconds": 0.033621909096837044
+        },
+        {
+          "id": "zundamon-06",
+          "group": "zundamon",
+          "label": "あまあま",
+          "repeat": 1,
+          "text": "あなたのそばにいると幸せ。いっぱい甘えさせてね。",
+          "choices": [
+            "セクシー",
+            "ささやき",
+            "ツンツン",
+            "なみだめ",
+            "ヘロヘロ",
+            "あまあま",
+            "ヒソヒソ",
+            "ノーマル"
+          ],
+          "acceptable": [
+            "あまあま"
+          ],
+          "selected": "あまあま",
+          "agrees": true,
+          "elapsed_seconds": 0.037470178911462426
+        },
+        {
+          "id": "emotion-15",
+          "group": "emotion",
+          "label": "怒り",
+          "repeat": 1,
+          "text": "約束を何度も破るな！本当に怒っている！",
+          "choices": [
+            "喜び",
+            "こわがり",
+            "悲しみ",
+            "おどろき",
+            "怒り",
+            "ノーマル"
+          ],
+          "acceptable": [
+            "怒り"
+          ],
+          "selected": "怒り",
+          "agrees": true,
+          "elapsed_seconds": 0.03983603115193546
+        },
+        {
+          "id": "zundamon-12",
+          "group": "zundamon",
+          "label": "セクシー",
+          "repeat": 1,
+          "text": "ねえ、私の魅力から目をそらさないで。今夜は帰したくないな。",
+          "choices": [
+            "あまあま",
+            "ヘロヘロ",
+            "なみだめ",
+            "ノーマル",
+            "ツンツン",
+            "セクシー",
+            "ささやき",
+            "ヒソヒソ"
+          ],
+          "acceptable": [
+            "セクシー"
+          ],
+          "selected": "あまあま",
+          "agrees": false,
+          "elapsed_seconds": 0.03919469309039414
+        },
+        {
+          "id": "emotion-14",
+          "group": "emotion",
+          "label": "怒り",
+          "repeat": 1,
+          "text": "嘘をついてだましたなんて許せない！腹が立つ！",
+          "choices": [
+            "こわがり",
+            "おどろき",
+            "怒り",
+            "喜び",
+            "ノーマル",
+            "悲しみ"
+          ],
+          "acceptable": [
+            "怒り"
+          ],
+          "selected": "怒り",
+          "agrees": true,
+          "elapsed_seconds": 0.03344614687375724
+        },
+        {
+          "id": "emotion-13",
+          "group": "emotion",
+          "label": "怒り",
+          "repeat": 1,
+          "text": "何度言えば分かるんだ！勝手に人の物を壊すな！",
+          "choices": [
+            "ノーマル",
+            "こわがり",
+            "悲しみ",
+            "おどろき",
+            "喜び",
+            "怒り"
+          ],
+          "acceptable": [
+            "怒り"
+          ],
+          "selected": "怒り",
+          "agrees": true,
+          "elapsed_seconds": 0.03322619013488293
+        },
+        {
+          "id": "emotion-09",
+          "group": "emotion",
+          "label": "悲しみ",
+          "repeat": 1,
+          "text": "大切な友達とお別れして、寂しくて悲しい。",
+          "choices": [
+            "こわがり",
+            "喜び",
+            "おどろき",
+            "悲しみ",
+            "ノーマル",
+            "怒り"
+          ],
+          "acceptable": [
+            "悲しみ"
+          ],
+          "selected": "悲しみ",
+          "agrees": true,
+          "elapsed_seconds": 0.033437596168369055
+        },
+        {
+          "id": "emotion-03",
+          "group": "emotion",
+          "label": "ノーマル",
+          "repeat": 1,
+          "text": "駅から会場までは徒歩十分です。",
+          "choices": [
+            "喜び",
+            "悲しみ",
+            "怒り",
+            "ノーマル",
+            "こわがり",
+            "おどろき"
+          ],
+          "acceptable": [
+            "ノーマル"
+          ],
+          "selected": "ノーマル",
+          "agrees": true,
+          "elapsed_seconds": 0.03421891503967345
+        },
+        {
+          "id": "zundamon-18",
+          "group": "zundamon",
+          "label": "ヒソヒソ",
+          "repeat": 1,
+          "text": "他の人には聞かれたくないんだけど、あの噂の続き、知ってる？",
+          "choices": [
+            "なみだめ",
+            "ツンツン",
+            "ノーマル",
+            "ヒソヒソ",
+            "セクシー",
+            "ささやき",
+            "ヘロヘロ",
+            "あまあま"
+          ],
+          "acceptable": [
+            "ヒソヒソ"
+          ],
+          "selected": "ヒソヒソ",
+          "agrees": true,
+          "elapsed_seconds": 0.038361685117706656
+        },
+        {
+          "id": "zundamon-22",
+          "group": "zundamon",
+          "label": "なみだめ",
+          "repeat": 1,
+          "text": "卒業のお祝いの言葉を聞いて、感動で目に涙がたまってる。",
+          "choices": [
+            "あまあま",
+            "なみだめ",
+            "ノーマル",
+            "ささやき",
+            "ツンツン",
+            "ヘロヘロ",
+            "ヒソヒソ",
+            "セクシー"
+          ],
+          "acceptable": [
+            "なみだめ"
+          ],
+          "selected": "なみだめ",
+          "agrees": true,
+          "elapsed_seconds": 0.03875961503945291
+        },
+        {
+          "id": "emotion-06",
+          "group": "emotion",
+          "label": "喜び",
+          "repeat": 1,
+          "text": "ありがとう！最高の誕生日プレゼントだよ！",
+          "choices": [
+            "怒り",
+            "こわがり",
+            "ノーマル",
+            "おどろき",
+            "悲しみ",
+            "喜び"
+          ],
+          "acceptable": [
+            "喜び"
+          ],
+          "selected": "喜び",
+          "agrees": true,
+          "elapsed_seconds": 0.03331881621852517
+        },
+        {
+          "id": "zundamon-02",
+          "group": "zundamon",
+          "label": "ノーマル",
+          "repeat": 1,
+          "text": "この書類は三ページあります。",
+          "choices": [
+            "なみだめ",
+            "ささやき",
+            "あまあま",
+            "ヘロヘロ",
+            "セクシー",
+            "ヒソヒソ",
+            "ノーマル",
+            "ツンツン"
+          ],
+          "acceptable": [
+            "ノーマル"
+          ],
+          "selected": "ノーマル",
+          "agrees": true,
+          "elapsed_seconds": 0.03803852293640375
+        },
+        {
+          "id": "emotion-11",
+          "group": "emotion",
+          "label": "悲しみ",
+          "repeat": 1,
+          "text": "愛犬が亡くなって、胸が痛くて悲しい。",
+          "choices": [
+            "喜び",
+            "怒り",
+            "こわがり",
+            "悲しみ",
+            "おどろき",
+            "ノーマル"
+          ],
+          "acceptable": [
+            "悲しみ"
+          ],
+          "selected": "悲しみ",
+          "agrees": true,
+          "elapsed_seconds": 0.0343705948907882
+        },
+        {
+          "id": "zundamon-20",
+          "group": "zundamon",
+          "label": "ヘロヘロ",
+          "repeat": 1,
+          "text": "十時間も歩いて、足がふらふら。もう力が出ない。",
+          "choices": [
+            "ヘロヘロ",
+            "セクシー",
+            "ささやき",
+            "ツンツン",
+            "ヒソヒソ",
+            "ノーマル",
+            "あまあま",
+            "なみだめ"
+          ],
+          "acceptable": [
+            "ヘロヘロ"
+          ],
+          "selected": "ヘロヘロ",
+          "agrees": true,
+          "elapsed_seconds": 0.038713861955329776
+        },
+        {
+          "id": "emotion-23",
+          "group": "emotion",
+          "label": "こわがり",
+          "repeat": 1,
+          "text": "知らない人が後ろをついてきて怖い。助けて。",
+          "choices": [
+            "悲しみ",
+            "おどろき",
+            "喜び",
+            "怒り",
+            "こわがり",
+            "ノーマル"
+          ],
+          "acceptable": [
+            "こわがり"
+          ],
+          "selected": "こわがり",
+          "agrees": true,
+          "elapsed_seconds": 0.034275866113603115
+        },
+        {
+          "id": "zundamon-04",
+          "group": "zundamon",
+          "label": "あまあま",
+          "repeat": 1,
+          "text": "大好きだよ。ずっとあなたに甘えていたいな。",
+          "choices": [
+            "ノーマル",
+            "ささやき",
+            "ツンツン",
+            "あまあま",
+            "なみだめ",
+            "ヒソヒソ",
+            "セクシー",
+            "ヘロヘロ"
+          ],
+          "acceptable": [
+            "あまあま"
+          ],
+          "selected": "あまあま",
+          "agrees": true,
+          "elapsed_seconds": 0.04034564201720059
+        },
+        {
+          "id": "emotion-16",
+          "group": "emotion",
+          "label": "怒り",
+          "repeat": 1,
+          "text": "人を侮辱するのはやめろ！ふざけるな！",
+          "choices": [
+            "怒り",
+            "悲しみ",
+            "喜び",
+            "おどろき",
+            "ノーマル",
+            "こわがり"
+          ],
+          "acceptable": [
+            "怒り"
+          ],
+          "selected": "怒り",
+          "agrees": true,
+          "elapsed_seconds": 0.03381054592318833
+        },
+        {
+          "id": "emotion-18",
+          "group": "emotion",
+          "label": "おどろき",
+          "repeat": 1,
+          "text": "うわっ！急に大きな音がして驚いた！",
+          "choices": [
+            "悲しみ",
+            "ノーマル",
+            "喜び",
+            "おどろき",
+            "怒り",
+            "こわがり"
+          ],
+          "acceptable": [
+            "おどろき"
+          ],
+          "selected": "おどろき",
+          "agrees": true,
+          "elapsed_seconds": 0.03336082096211612
+        },
+        {
+          "id": "zundamon-19",
+          "group": "zundamon",
+          "label": "ヘロヘロ",
+          "repeat": 1,
+          "text": "徹夜続きで、もう体が動かない。へとへとだよ。",
+          "choices": [
+            "ささやき",
+            "ヒソヒソ",
+            "あまあま",
+            "セクシー",
+            "ノーマル",
+            "なみだめ",
+            "ツンツン",
+            "ヘロヘロ"
+          ],
+          "acceptable": [
+            "ヘロヘロ"
+          ],
+          "selected": "ヘロヘロ",
+          "agrees": true,
+          "elapsed_seconds": 0.038641005055978894
+        },
+        {
+          "id": "zundamon-21",
+          "group": "zundamon",
+          "label": "ヘロヘロ",
+          "repeat": 1,
+          "text": "疲れ切って声を出す元気もない。もう寝かせて。",
+          "choices": [
+            "ノーマル",
+            "ヒソヒソ",
+            "なみだめ",
+            "ツンツン",
+            "ささやき",
+            "セクシー",
+            "あまあま",
+            "ヘロヘロ"
+          ],
+          "acceptable": [
+            "ヘロヘロ"
+          ],
+          "selected": "ヘロヘロ",
+          "agrees": true,
+          "elapsed_seconds": 0.047447737073525786
+        },
+        {
+          "id": "zundamon-11",
+          "group": "zundamon",
+          "label": "セクシー",
+          "repeat": 1,
+          "text": "そんなに見つめられたら、誘惑したくなっちゃう。",
+          "choices": [
+            "ツンツン",
+            "ヒソヒソ",
+            "ささやき",
+            "あまあま",
+            "セクシー",
+            "ヘロヘロ",
+            "なみだめ",
+            "ノーマル"
+          ],
+          "acceptable": [
+            "セクシー"
+          ],
+          "selected": "セクシー",
+          "agrees": true,
+          "elapsed_seconds": 0.04390730010345578
+        },
+        {
+          "id": "emotion-17",
+          "group": "emotion",
+          "label": "おどろき",
+          "repeat": 1,
+          "text": "えっ！？こんなところで君に会うなんてびっくり！",
+          "choices": [
+            "怒り",
+            "こわがり",
+            "悲しみ",
+            "喜び",
+            "ノーマル",
+            "おどろき"
+          ],
+          "acceptable": [
+            "おどろき"
+          ],
+          "selected": "おどろき",
+          "agrees": true,
+          "elapsed_seconds": 0.040147813968360424
+        },
+        {
+          "id": "zundamon-13",
+          "group": "zundamon",
+          "label": "ささやき",
+          "repeat": 1,
+          "text": "隣で赤ちゃんが眠っているから、小さな声でおやすみって伝えるね。",
+          "choices": [
+            "ツンツン",
+            "ヒソヒソ",
+            "ヘロヘロ",
+            "セクシー",
+            "ささやき",
+            "なみだめ",
+            "ノーマル",
+            "あまあま"
+          ],
+          "acceptable": [
+            "ささやき"
+          ],
+          "selected": "ささやき",
+          "agrees": true,
+          "elapsed_seconds": 0.04130317294038832
+        },
+        {
+          "id": "zundamon-03",
+          "group": "zundamon",
+          "label": "ノーマル",
+          "repeat": 1,
+          "text": "買い物リストに牛乳を追加しました。",
+          "choices": [
+            "ツンツン",
+            "なみだめ",
+            "セクシー",
+            "ノーマル",
+            "あまあま",
+            "ヒソヒソ",
+            "ヘロヘロ",
+            "ささやき"
+          ],
+          "acceptable": [
+            "ノーマル"
+          ],
+          "selected": "ノーマル",
+          "agrees": true,
+          "elapsed_seconds": 0.03932231105864048
+        },
+        {
+          "id": "emotion-05",
+          "group": "emotion",
+          "label": "喜び",
+          "repeat": 1,
+          "text": "やった！試験に合格した！本当に嬉しい！",
+          "choices": [
+            "こわがり",
+            "喜び",
+            "おどろき",
+            "悲しみ",
+            "ノーマル",
+            "怒り"
+          ],
+          "acceptable": [
+            "喜び"
+          ],
+          "selected": "喜び",
+          "agrees": true,
+          "elapsed_seconds": 0.03872191091068089
+        },
+        {
+          "id": "zundamon-09",
+          "group": "zundamon",
+          "label": "ツンツン",
+          "repeat": 1,
+          "text": "ふん、あなたなんか知らない。勝手にすれば？",
+          "choices": [
+            "ヘロヘロ",
+            "なみだめ",
+            "ノーマル",
+            "あまあま",
+            "ツンツン",
+            "ヒソヒソ",
+            "ささやき",
+            "セクシー"
+          ],
+          "acceptable": [
+            "ツンツン"
+          ],
+          "selected": "ツンツン",
+          "agrees": true,
+          "elapsed_seconds": 0.039640947012230754
+        },
+        {
+          "id": "zundamon-05",
+          "group": "zundamon",
+          "label": "あまあま",
+          "repeat": 1,
+          "text": "ねえ、もう少しだけぎゅっとして。あなたが大好き。",
+          "choices": [
+            "ささやき",
+            "ヘロヘロ",
+            "ヒソヒソ",
+            "あまあま",
+            "ノーマル",
+            "セクシー",
+            "なみだめ",
+            "ツンツン"
+          ],
+          "acceptable": [
+            "あまあま"
+          ],
+          "selected": "あまあま",
+          "agrees": true,
+          "elapsed_seconds": 0.038400466088205576
+        },
+        {
+          "id": "emotion-21",
+          "group": "emotion",
+          "label": "こわがり",
+          "repeat": 1,
+          "text": "暗い廊下で足音がする。怖くて一人では進めない。",
+          "choices": [
+            "おどろき",
+            "怒り",
+            "ノーマル",
+            "悲しみ",
+            "喜び",
+            "こわがり"
+          ],
+          "acceptable": [
+            "こわがり"
+          ],
+          "selected": "こわがり",
+          "agrees": true,
+          "elapsed_seconds": 0.03495892300270498
+        },
+        {
+          "id": "emotion-08",
+          "group": "emotion",
+          "label": "喜び",
+          "repeat": 1,
+          "text": "ずっと欲しかったものが届いた！幸せ！",
+          "choices": [
+            "おどろき",
+            "ノーマル",
+            "怒り",
+            "こわがり",
+            "喜び",
+            "悲しみ"
+          ],
+          "acceptable": [
+            "喜び"
+          ],
+          "selected": "喜び",
+          "agrees": true,
+          "elapsed_seconds": 0.034023265819996595
+        },
+        {
+          "id": "zundamon-15",
+          "group": "zundamon",
+          "label": "ささやき",
+          "repeat": 1,
+          "text": "大きな声を出さずに、そっとあなたの耳元でありがとう。",
+          "choices": [
+            "セクシー",
+            "なみだめ",
+            "ささやき",
+            "あまあま",
+            "ノーマル",
+            "ヒソヒソ",
+            "ヘロヘロ",
+            "ツンツン"
+          ],
+          "acceptable": [
+            "ささやき"
+          ],
+          "selected": "ささやき",
+          "agrees": true,
+          "elapsed_seconds": 0.0488186648581177
+        },
+        {
+          "id": "zundamon-07",
+          "group": "zundamon",
+          "label": "ツンツン",
+          "repeat": 1,
+          "text": "べ、別にあなたのために待ってたわけじゃないんだから！",
+          "choices": [
+            "なみだめ",
+            "セクシー",
+            "あまあま",
+            "ささやき",
+            "ヘロヘロ",
+            "ツンツン",
+            "ヒソヒソ",
+            "ノーマル"
+          ],
+          "acceptable": [
+            "ツンツン"
+          ],
+          "selected": "ツンツン",
+          "agrees": true,
+          "elapsed_seconds": 0.04883746290579438
+        },
+        {
+          "id": "zundamon-24",
+          "group": "zundamon",
+          "label": "なみだめ",
+          "repeat": 1,
+          "text": "別れの挨拶をしながら、泣かないように必死で涙をこらえている。",
+          "choices": [
+            "セクシー",
+            "ヒソヒソ",
+            "あまあま",
+            "ツンツン",
+            "ヘロヘロ",
+            "なみだめ",
+            "ノーマル",
+            "ささやき"
+          ],
+          "acceptable": [
+            "なみだめ"
+          ],
+          "selected": "なみだめ",
+          "agrees": true,
+          "elapsed_seconds": 0.03836918994784355
+        },
+        {
+          "id": "emotion-04",
+          "group": "emotion",
+          "label": "ノーマル",
+          "repeat": 1,
+          "text": "今日の参加者は五人です。",
+          "choices": [
+            "悲しみ",
+            "怒り",
+            "喜び",
+            "おどろき",
+            "ノーマル",
+            "こわがり"
+          ],
+          "acceptable": [
+            "ノーマル"
+          ],
+          "selected": "ノーマル",
+          "agrees": true,
+          "elapsed_seconds": 0.033696973929181695
+        },
+        {
+          "id": "emotion-20",
+          "group": "emotion",
+          "label": "おどろき",
+          "repeat": 1,
+          "text": "ええっ！昨日までなかった建物が突然現れた！？",
+          "choices": [
+            "こわがり",
+            "悲しみ",
+            "ノーマル",
+            "怒り",
+            "おどろき",
+            "喜び"
+          ],
+          "acceptable": [
+            "おどろき"
+          ],
+          "selected": "おどろき",
+          "agrees": true,
+          "elapsed_seconds": 0.04814103106036782
+        },
+        {
+          "id": "zundamon-17",
+          "group": "zundamon",
+          "label": "ヒソヒソ",
+          "repeat": 1,
+          "text": "しっ、先生には内緒。みんなでこっそりサプライズを仕掛けよう。",
+          "choices": [
+            "ヒソヒソ",
+            "ツンツン",
+            "セクシー",
+            "ささやき",
+            "なみだめ",
+            "あまあま",
+            "ノーマル",
+            "ヘロヘロ"
+          ],
+          "acceptable": [
+            "ヒソヒソ"
+          ],
+          "selected": "ヒソヒソ",
+          "agrees": true,
+          "elapsed_seconds": 0.046496898867189884
+        },
+        {
+          "id": "zundamon-01",
+          "group": "zundamon",
+          "label": "ノーマル",
+          "repeat": 1,
+          "text": "明日の集合時間は午前九時です。",
+          "choices": [
+            "ツンツン",
+            "なみだめ",
+            "ヘロヘロ",
+            "ささやき",
+            "あまあま",
+            "ヒソヒソ",
+            "ノーマル",
+            "セクシー"
+          ],
+          "acceptable": [
+            "ノーマル"
+          ],
+          "selected": "ノーマル",
+          "agrees": true,
+          "elapsed_seconds": 0.05178327695466578
+        },
+        {
+          "id": "emotion-07",
+          "group": "emotion",
+          "label": "喜び",
+          "repeat": 1,
+          "text": "優勝できた！みんなと喜びを分かち合いたい！",
+          "choices": [
+            "悲しみ",
+            "こわがり",
+            "怒り",
+            "喜び",
+            "ノーマル",
+            "おどろき"
+          ],
+          "acceptable": [
+            "喜び"
+          ],
+          "selected": "喜び",
+          "agrees": true,
+          "elapsed_seconds": 0.0434838340152055
+        },
+        {
+          "id": "zundamon-10",
+          "group": "zundamon",
+          "label": "セクシー",
+          "repeat": 1,
+          "text": "今夜は二人だけ。もっと近くで、私の声を聞いて。",
+          "choices": [
+            "あまあま",
+            "ノーマル",
+            "ささやき",
+            "ヒソヒソ",
+            "ヘロヘロ",
+            "ツンツン",
+            "セクシー",
+            "なみだめ"
+          ],
+          "acceptable": [
+            "セクシー"
+          ],
+          "selected": "ノーマル",
+          "agrees": false,
+          "elapsed_seconds": 0.03780975891277194
+        },
+        {
+          "id": "emotion-19",
+          "group": "emotion",
+          "label": "おどろき",
+          "repeat": 1,
+          "text": "まさか一等が当たるなんて！信じられない！",
+          "choices": [
+            "ノーマル",
+            "こわがり",
+            "怒り",
+            "おどろき",
+            "喜び",
+            "悲しみ"
+          ],
+          "acceptable": [
+            "おどろき"
+          ],
+          "selected": "おどろき",
+          "agrees": true,
+          "elapsed_seconds": 0.03298850194551051
+        },
+        {
+          "id": "zundamon-08",
+          "group": "zundamon",
+          "label": "ツンツン",
+          "repeat": 1,
+          "text": "勘違いしないでよね。手伝ったのはたまたまなんだから。",
+          "choices": [
+            "なみだめ",
+            "ささやき",
+            "あまあま",
+            "ツンツン",
+            "ノーマル",
+            "ヒソヒソ",
+            "セクシー",
+            "ヘロヘロ"
+          ],
+          "acceptable": [
+            "ツンツン"
+          ],
+          "selected": "ノーマル",
+          "agrees": false,
+          "elapsed_seconds": 0.03868916002102196
+        },
+        {
+          "id": "emotion-10",
+          "group": "emotion",
+          "label": "悲しみ",
+          "repeat": 1,
+          "text": "楽しみにしていた旅行が中止になって、落ち込んでいる。",
+          "choices": [
+            "喜び",
+            "ノーマル",
+            "怒り",
+            "こわがり",
+            "おどろき",
+            "悲しみ"
+          ],
+          "acceptable": [
+            "悲しみ"
+          ],
+          "selected": "悲しみ",
+          "agrees": true,
+          "elapsed_seconds": 0.03492301283404231
+        },
+        {
+          "id": "emotion-22",
+          "group": "emotion",
+          "label": "こわがり",
+          "repeat": 1,
+          "text": "雷が近くに落ちそうで怖い。誰かそばにいて。",
+          "choices": [
+            "喜び",
+            "おどろき",
+            "怒り",
+            "こわがり",
+            "悲しみ",
+            "ノーマル"
+          ],
+          "acceptable": [
+            "こわがり"
+          ],
+          "selected": "こわがり",
+          "agrees": true,
+          "elapsed_seconds": 0.03382584289647639
+        },
+        {
+          "id": "emotion-01",
+          "group": "emotion",
+          "label": "ノーマル",
+          "repeat": 1,
+          "text": "会議は明日の午後三時からです。",
+          "choices": [
+            "ノーマル",
+            "こわがり",
+            "喜び",
+            "おどろき",
+            "怒り",
+            "悲しみ"
+          ],
+          "acceptable": [
+            "ノーマル"
+          ],
+          "selected": "ノーマル",
+          "agrees": true,
+          "elapsed_seconds": 0.0333369099535048
+        },
+        {
+          "id": "zundamon-16",
+          "group": "zundamon",
+          "label": "ヒソヒソ",
+          "repeat": 1,
+          "text": "ここだけの話、あの二人、こっそり付き合ってるらしいよ。誰にも言わないでね。",
+          "choices": [
+            "ノーマル",
+            "なみだめ",
+            "ささやき",
+            "セクシー",
+            "あまあま",
+            "ヘロヘロ",
+            "ヒソヒソ",
+            "ツンツン"
+          ],
+          "acceptable": [
+            "ヒソヒソ"
+          ],
+          "selected": "ヒソヒソ",
+          "agrees": true,
+          "elapsed_seconds": 0.038149690022692084
+        },
+        {
+          "id": "emotion-02",
+          "group": "emotion",
+          "label": "ノーマル",
+          "repeat": 1,
+          "text": "ファイルを共有フォルダーに保存しました。",
+          "choices": [
+            "悲しみ",
+            "ノーマル",
+            "おどろき",
+            "喜び",
+            "こわがり",
+            "怒り"
+          ],
+          "acceptable": [
+            "ノーマル"
+          ],
+          "selected": "ノーマル",
+          "agrees": true,
+          "elapsed_seconds": 0.03399515803903341
+        },
+        {
+          "id": "emotion-16",
+          "group": "emotion",
+          "label": "怒り",
+          "repeat": 2,
+          "text": "人を侮辱するのはやめろ！ふざけるな！",
+          "choices": [
+            "おどろき",
+            "ノーマル",
+            "喜び",
+            "怒り",
+            "こわがり",
+            "悲しみ"
+          ],
+          "acceptable": [
+            "怒り"
+          ],
+          "selected": "怒り",
+          "agrees": true,
+          "elapsed_seconds": 0.0437746848911047
+        },
+        {
+          "id": "emotion-20",
+          "group": "emotion",
+          "label": "おどろき",
+          "repeat": 2,
+          "text": "ええっ！昨日までなかった建物が突然現れた！？",
+          "choices": [
+            "悲しみ",
+            "こわがり",
+            "おどろき",
+            "喜び",
+            "怒り",
+            "ノーマル"
+          ],
+          "acceptable": [
+            "おどろき"
+          ],
+          "selected": "おどろき",
+          "agrees": true,
+          "elapsed_seconds": 0.033412968972697854
+        },
+        {
+          "id": "zundamon-03",
+          "group": "zundamon",
+          "label": "ノーマル",
+          "repeat": 2,
+          "text": "買い物リストに牛乳を追加しました。",
+          "choices": [
+            "ささやき",
+            "ツンツン",
+            "ヘロヘロ",
+            "セクシー",
+            "ノーマル",
+            "なみだめ",
+            "あまあま",
+            "ヒソヒソ"
+          ],
+          "acceptable": [
+            "ノーマル"
+          ],
+          "selected": "ノーマル",
+          "agrees": true,
+          "elapsed_seconds": 0.0376441590487957
+        },
+        {
+          "id": "zundamon-10",
+          "group": "zundamon",
+          "label": "セクシー",
+          "repeat": 2,
+          "text": "今夜は二人だけ。もっと近くで、私の声を聞いて。",
+          "choices": [
+            "ささやき",
+            "ノーマル",
+            "セクシー",
+            "あまあま",
+            "ヘロヘロ",
+            "ヒソヒソ",
+            "なみだめ",
+            "ツンツン"
+          ],
+          "acceptable": [
+            "セクシー"
+          ],
+          "selected": "あまあま",
+          "agrees": false,
+          "elapsed_seconds": 0.03919515083543956
+        },
+        {
+          "id": "emotion-09",
+          "group": "emotion",
+          "label": "悲しみ",
+          "repeat": 2,
+          "text": "大切な友達とお別れして、寂しくて悲しい。",
+          "choices": [
+            "怒り",
+            "こわがり",
+            "喜び",
+            "おどろき",
+            "悲しみ",
+            "ノーマル"
+          ],
+          "acceptable": [
+            "悲しみ"
+          ],
+          "selected": "悲しみ",
+          "agrees": true,
+          "elapsed_seconds": 0.03535711904987693
+        },
+        {
+          "id": "zundamon-18",
+          "group": "zundamon",
+          "label": "ヒソヒソ",
+          "repeat": 2,
+          "text": "他の人には聞かれたくないんだけど、あの噂の続き、知ってる？",
+          "choices": [
+            "ヘロヘロ",
+            "ツンツン",
+            "ささやき",
+            "あまあま",
+            "ノーマル",
+            "なみだめ",
+            "ヒソヒソ",
+            "セクシー"
+          ],
+          "acceptable": [
+            "ヒソヒソ"
+          ],
+          "selected": "ヒソヒソ",
+          "agrees": true,
+          "elapsed_seconds": 0.037757601123303175
+        },
+        {
+          "id": "emotion-14",
+          "group": "emotion",
+          "label": "怒り",
+          "repeat": 2,
+          "text": "嘘をついてだましたなんて許せない！腹が立つ！",
+          "choices": [
+            "怒り",
+            "おどろき",
+            "こわがり",
+            "悲しみ",
+            "ノーマル",
+            "喜び"
+          ],
+          "acceptable": [
+            "怒り"
+          ],
+          "selected": "怒り",
+          "agrees": true,
+          "elapsed_seconds": 0.03443998214788735
+        },
+        {
+          "id": "zundamon-14",
+          "group": "zundamon",
+          "label": "ささやき",
+          "repeat": 2,
+          "text": "静かな夜だね。耳元でそっと、おやすみなさい。",
+          "choices": [
+            "セクシー",
+            "あまあま",
+            "ノーマル",
+            "ツンツン",
+            "なみだめ",
+            "ヒソヒソ",
+            "ささやき",
+            "ヘロヘロ"
+          ],
+          "acceptable": [
+            "ささやき"
+          ],
+          "selected": "ノーマル",
+          "agrees": false,
+          "elapsed_seconds": 0.03938296600244939
+        },
+        {
+          "id": "zundamon-04",
+          "group": "zundamon",
+          "label": "あまあま",
+          "repeat": 2,
+          "text": "大好きだよ。ずっとあなたに甘えていたいな。",
+          "choices": [
+            "ノーマル",
+            "あまあま",
+            "ヘロヘロ",
+            "なみだめ",
+            "ヒソヒソ",
+            "ささやき",
+            "ツンツン",
+            "セクシー"
+          ],
+          "acceptable": [
+            "あまあま"
+          ],
+          "selected": "あまあま",
+          "agrees": true,
+          "elapsed_seconds": 0.044337606988847256
+        },
+        {
+          "id": "zundamon-11",
+          "group": "zundamon",
+          "label": "セクシー",
+          "repeat": 2,
+          "text": "そんなに見つめられたら、誘惑したくなっちゃう。",
+          "choices": [
+            "あまあま",
+            "ヒソヒソ",
+            "なみだめ",
+            "ヘロヘロ",
+            "ノーマル",
+            "ささやき",
+            "セクシー",
+            "ツンツン"
+          ],
+          "acceptable": [
+            "セクシー"
+          ],
+          "selected": "セクシー",
+          "agrees": true,
+          "elapsed_seconds": 0.03861492592841387
+        },
+        {
+          "id": "emotion-24",
+          "group": "emotion",
+          "label": "こわがり",
+          "repeat": 2,
+          "text": "あの大きな犬がうなっている。怖くて近づけない。",
+          "choices": [
+            "悲しみ",
+            "喜び",
+            "おどろき",
+            "怒り",
+            "ノーマル",
+            "こわがり"
+          ],
+          "acceptable": [
+            "こわがり"
+          ],
+          "selected": "こわがり",
+          "agrees": true,
+          "elapsed_seconds": 0.04584624199196696
+        },
+        {
+          "id": "emotion-13",
+          "group": "emotion",
+          "label": "怒り",
+          "repeat": 2,
+          "text": "何度言えば分かるんだ！勝手に人の物を壊すな！",
+          "choices": [
+            "おどろき",
+            "悲しみ",
+            "怒り",
+            "こわがり",
+            "ノーマル",
+            "喜び"
+          ],
+          "acceptable": [
+            "怒り"
+          ],
+          "selected": "怒り",
+          "agrees": true,
+          "elapsed_seconds": 0.03384099993854761
+        },
+        {
+          "id": "emotion-11",
+          "group": "emotion",
+          "label": "悲しみ",
+          "repeat": 2,
+          "text": "愛犬が亡くなって、胸が痛くて悲しい。",
+          "choices": [
+            "喜び",
+            "ノーマル",
+            "悲しみ",
+            "おどろき",
+            "怒り",
+            "こわがり"
+          ],
+          "acceptable": [
+            "悲しみ"
+          ],
+          "selected": "悲しみ",
+          "agrees": true,
+          "elapsed_seconds": 0.033654713071882725
+        },
+        {
+          "id": "emotion-19",
+          "group": "emotion",
+          "label": "おどろき",
+          "repeat": 2,
+          "text": "まさか一等が当たるなんて！信じられない！",
+          "choices": [
+            "こわがり",
+            "怒り",
+            "悲しみ",
+            "喜び",
+            "おどろき",
+            "ノーマル"
+          ],
+          "acceptable": [
+            "おどろき"
+          ],
+          "selected": "おどろき",
+          "agrees": true,
+          "elapsed_seconds": 0.03447893587872386
+        },
+        {
+          "id": "zundamon-17",
+          "group": "zundamon",
+          "label": "ヒソヒソ",
+          "repeat": 2,
+          "text": "しっ、先生には内緒。みんなでこっそりサプライズを仕掛けよう。",
+          "choices": [
+            "ツンツン",
+            "ヘロヘロ",
+            "ノーマル",
+            "あまあま",
+            "なみだめ",
+            "ヒソヒソ",
+            "ささやき",
+            "セクシー"
+          ],
+          "acceptable": [
+            "ヒソヒソ"
+          ],
+          "selected": "ヒソヒソ",
+          "agrees": true,
+          "elapsed_seconds": 0.045822212006896734
+        },
+        {
+          "id": "emotion-01",
+          "group": "emotion",
+          "label": "ノーマル",
+          "repeat": 2,
+          "text": "会議は明日の午後三時からです。",
+          "choices": [
+            "ノーマル",
+            "喜び",
+            "こわがり",
+            "おどろき",
+            "怒り",
+            "悲しみ"
+          ],
+          "acceptable": [
+            "ノーマル"
+          ],
+          "selected": "ノーマル",
+          "agrees": true,
+          "elapsed_seconds": 0.033139636972919106
+        },
+        {
+          "id": "emotion-17",
+          "group": "emotion",
+          "label": "おどろき",
+          "repeat": 2,
+          "text": "えっ！？こんなところで君に会うなんてびっくり！",
+          "choices": [
+            "こわがり",
+            "ノーマル",
+            "おどろき",
+            "悲しみ",
+            "怒り",
+            "喜び"
+          ],
+          "acceptable": [
+            "おどろき"
+          ],
+          "selected": "おどろき",
+          "agrees": true,
+          "elapsed_seconds": 0.033263753866776824
+        },
+        {
+          "id": "emotion-22",
+          "group": "emotion",
+          "label": "こわがり",
+          "repeat": 2,
+          "text": "雷が近くに落ちそうで怖い。誰かそばにいて。",
+          "choices": [
+            "ノーマル",
+            "こわがり",
+            "怒り",
+            "悲しみ",
+            "喜び",
+            "おどろき"
+          ],
+          "acceptable": [
+            "こわがり"
+          ],
+          "selected": "こわがり",
+          "agrees": true,
+          "elapsed_seconds": 0.034223142080008984
+        },
+        {
+          "id": "zundamon-13",
+          "group": "zundamon",
+          "label": "ささやき",
+          "repeat": 2,
+          "text": "隣で赤ちゃんが眠っているから、小さな声でおやすみって伝えるね。",
+          "choices": [
+            "ヒソヒソ",
+            "あまあま",
+            "なみだめ",
+            "ノーマル",
+            "セクシー",
+            "ヘロヘロ",
+            "ささやき",
+            "ツンツン"
+          ],
+          "acceptable": [
+            "ささやき"
+          ],
+          "selected": "ささやき",
+          "agrees": true,
+          "elapsed_seconds": 0.03874069801531732
+        },
+        {
+          "id": "zundamon-24",
+          "group": "zundamon",
+          "label": "なみだめ",
+          "repeat": 2,
+          "text": "別れの挨拶をしながら、泣かないように必死で涙をこらえている。",
+          "choices": [
+            "ヒソヒソ",
+            "ヘロヘロ",
+            "なみだめ",
+            "ツンツン",
+            "セクシー",
+            "ノーマル",
+            "ささやき",
+            "あまあま"
+          ],
+          "acceptable": [
+            "なみだめ"
+          ],
+          "selected": "なみだめ",
+          "agrees": true,
+          "elapsed_seconds": 0.03968180017545819
+        },
+        {
+          "id": "emotion-04",
+          "group": "emotion",
+          "label": "ノーマル",
+          "repeat": 2,
+          "text": "今日の参加者は五人です。",
+          "choices": [
+            "こわがり",
+            "悲しみ",
+            "喜び",
+            "おどろき",
+            "怒り",
+            "ノーマル"
+          ],
+          "acceptable": [
+            "ノーマル"
+          ],
+          "selected": "ノーマル",
+          "agrees": true,
+          "elapsed_seconds": 0.03389727999456227
+        },
+        {
+          "id": "emotion-08",
+          "group": "emotion",
+          "label": "喜び",
+          "repeat": 2,
+          "text": "ずっと欲しかったものが届いた！幸せ！",
+          "choices": [
+            "こわがり",
+            "怒り",
+            "喜び",
+            "おどろき",
+            "ノーマル",
+            "悲しみ"
+          ],
+          "acceptable": [
+            "喜び"
+          ],
+          "selected": "喜び",
+          "agrees": true,
+          "elapsed_seconds": 0.0337444469332695
+        },
+        {
+          "id": "emotion-23",
+          "group": "emotion",
+          "label": "こわがり",
+          "repeat": 2,
+          "text": "知らない人が後ろをついてきて怖い。助けて。",
+          "choices": [
+            "ノーマル",
+            "怒り",
+            "喜び",
+            "こわがり",
+            "悲しみ",
+            "おどろき"
+          ],
+          "acceptable": [
+            "こわがり"
+          ],
+          "selected": "こわがり",
+          "agrees": true,
+          "elapsed_seconds": 0.0349301528185606
+        },
+        {
+          "id": "zundamon-21",
+          "group": "zundamon",
+          "label": "ヘロヘロ",
+          "repeat": 2,
+          "text": "疲れ切って声を出す元気もない。もう寝かせて。",
+          "choices": [
+            "あまあま",
+            "ヘロヘロ",
+            "ノーマル",
+            "ささやき",
+            "セクシー",
+            "ツンツン",
+            "なみだめ",
+            "ヒソヒソ"
+          ],
+          "acceptable": [
+            "ヘロヘロ"
+          ],
+          "selected": "ヘロヘロ",
+          "agrees": true,
+          "elapsed_seconds": 0.044477363117039204
+        },
+        {
+          "id": "zundamon-20",
+          "group": "zundamon",
+          "label": "ヘロヘロ",
+          "repeat": 2,
+          "text": "十時間も歩いて、足がふらふら。もう力が出ない。",
+          "choices": [
+            "ヘロヘロ",
+            "ノーマル",
+            "なみだめ",
+            "ヒソヒソ",
+            "ツンツン",
+            "あまあま",
+            "ささやき",
+            "セクシー"
+          ],
+          "acceptable": [
+            "ヘロヘロ"
+          ],
+          "selected": "ヘロヘロ",
+          "agrees": true,
+          "elapsed_seconds": 0.04487298708409071
+        },
+        {
+          "id": "emotion-12",
+          "group": "emotion",
+          "label": "悲しみ",
+          "repeat": 2,
+          "text": "努力したのに夢がかなわなくて、悲しくてたまらない。",
+          "choices": [
+            "怒り",
+            "ノーマル",
+            "喜び",
+            "悲しみ",
+            "おどろき",
+            "こわがり"
+          ],
+          "acceptable": [
+            "悲しみ"
+          ],
+          "selected": "悲しみ",
+          "agrees": true,
+          "elapsed_seconds": 0.03418093384243548
+        },
+        {
+          "id": "zundamon-22",
+          "group": "zundamon",
+          "label": "なみだめ",
+          "repeat": 2,
+          "text": "卒業のお祝いの言葉を聞いて、感動で目に涙がたまってる。",
+          "choices": [
+            "あまあま",
+            "ささやき",
+            "なみだめ",
+            "ノーマル",
+            "ヘロヘロ",
+            "セクシー",
+            "ツンツン",
+            "ヒソヒソ"
+          ],
+          "acceptable": [
+            "なみだめ"
+          ],
+          "selected": "なみだめ",
+          "agrees": true,
+          "elapsed_seconds": 0.039024299941957
+        },
+        {
+          "id": "zundamon-06",
+          "group": "zundamon",
+          "label": "あまあま",
+          "repeat": 2,
+          "text": "あなたのそばにいると幸せ。いっぱい甘えさせてね。",
+          "choices": [
+            "ヒソヒソ",
+            "ノーマル",
+            "ヘロヘロ",
+            "あまあま",
+            "ささやき",
+            "セクシー",
+            "なみだめ",
+            "ツンツン"
+          ],
+          "acceptable": [
+            "あまあま"
+          ],
+          "selected": "あまあま",
+          "agrees": true,
+          "elapsed_seconds": 0.03946710703894496
+        },
+        {
+          "id": "emotion-10",
+          "group": "emotion",
+          "label": "悲しみ",
+          "repeat": 2,
+          "text": "楽しみにしていた旅行が中止になって、落ち込んでいる。",
+          "choices": [
+            "こわがり",
+            "おどろき",
+            "怒り",
+            "ノーマル",
+            "悲しみ",
+            "喜び"
+          ],
+          "acceptable": [
+            "悲しみ"
+          ],
+          "selected": "悲しみ",
+          "agrees": true,
+          "elapsed_seconds": 0.03503592009656131
+        },
+        {
+          "id": "zundamon-08",
+          "group": "zundamon",
+          "label": "ツンツン",
+          "repeat": 2,
+          "text": "勘違いしないでよね。手伝ったのはたまたまなんだから。",
+          "choices": [
+            "ヘロヘロ",
+            "なみだめ",
+            "ささやき",
+            "ノーマル",
+            "ツンツン",
+            "ヒソヒソ",
+            "あまあま",
+            "セクシー"
+          ],
+          "acceptable": [
+            "ツンツン"
+          ],
+          "selected": "ノーマル",
+          "agrees": false,
+          "elapsed_seconds": 0.03870451101101935
+        },
+        {
+          "id": "emotion-03",
+          "group": "emotion",
+          "label": "ノーマル",
+          "repeat": 2,
+          "text": "駅から会場までは徒歩十分です。",
+          "choices": [
+            "おどろき",
+            "悲しみ",
+            "こわがり",
+            "怒り",
+            "喜び",
+            "ノーマル"
+          ],
+          "acceptable": [
+            "ノーマル"
+          ],
+          "selected": "ノーマル",
+          "agrees": true,
+          "elapsed_seconds": 0.034151972038671374
+        },
+        {
+          "id": "zundamon-16",
+          "group": "zundamon",
+          "label": "ヒソヒソ",
+          "repeat": 2,
+          "text": "ここだけの話、あの二人、こっそり付き合ってるらしいよ。誰にも言わないでね。",
+          "choices": [
+            "ヒソヒソ",
+            "ささやき",
+            "ヘロヘロ",
+            "セクシー",
+            "ノーマル",
+            "なみだめ",
+            "ツンツン",
+            "あまあま"
+          ],
+          "acceptable": [
+            "ヒソヒソ"
+          ],
+          "selected": "ヒソヒソ",
+          "agrees": true,
+          "elapsed_seconds": 0.049203222151845694
+        },
+        {
+          "id": "zundamon-05",
+          "group": "zundamon",
+          "label": "あまあま",
+          "repeat": 2,
+          "text": "ねえ、もう少しだけぎゅっとして。あなたが大好き。",
+          "choices": [
+            "ヒソヒソ",
+            "セクシー",
+            "ノーマル",
+            "なみだめ",
+            "あまあま",
+            "ささやき",
+            "ツンツン",
+            "ヘロヘロ"
+          ],
+          "acceptable": [
+            "あまあま"
+          ],
+          "selected": "あまあま",
+          "agrees": true,
+          "elapsed_seconds": 0.03837113012559712
+        },
+        {
+          "id": "zundamon-12",
+          "group": "zundamon",
+          "label": "セクシー",
+          "repeat": 2,
+          "text": "ねえ、私の魅力から目をそらさないで。今夜は帰したくないな。",
+          "choices": [
+            "ヘロヘロ",
+            "ヒソヒソ",
+            "ささやき",
+            "セクシー",
+            "ノーマル",
+            "なみだめ",
+            "ツンツン",
+            "あまあま"
+          ],
+          "acceptable": [
+            "セクシー"
+          ],
+          "selected": "セクシー",
+          "agrees": true,
+          "elapsed_seconds": 0.038523870985955
+        },
+        {
+          "id": "emotion-06",
+          "group": "emotion",
+          "label": "喜び",
+          "repeat": 2,
+          "text": "ありがとう！最高の誕生日プレゼントだよ！",
+          "choices": [
+            "悲しみ",
+            "おどろき",
+            "喜び",
+            "ノーマル",
+            "怒り",
+            "こわがり"
+          ],
+          "acceptable": [
+            "喜び"
+          ],
+          "selected": "喜び",
+          "agrees": true,
+          "elapsed_seconds": 0.03320923587307334
+        },
+        {
+          "id": "zundamon-15",
+          "group": "zundamon",
+          "label": "ささやき",
+          "repeat": 2,
+          "text": "大きな声を出さずに、そっとあなたの耳元でありがとう。",
+          "choices": [
+            "セクシー",
+            "ヒソヒソ",
+            "ヘロヘロ",
+            "ノーマル",
+            "なみだめ",
+            "あまあま",
+            "ささやき",
+            "ツンツン"
+          ],
+          "acceptable": [
+            "ささやき"
+          ],
+          "selected": "あまあま",
+          "agrees": false,
+          "elapsed_seconds": 0.03813507780432701
+        },
+        {
+          "id": "zundamon-07",
+          "group": "zundamon",
+          "label": "ツンツン",
+          "repeat": 2,
+          "text": "べ、別にあなたのために待ってたわけじゃないんだから！",
+          "choices": [
+            "ノーマル",
+            "ヘロヘロ",
+            "なみだめ",
+            "あまあま",
+            "ツンツン",
+            "ささやき",
+            "セクシー",
+            "ヒソヒソ"
+          ],
+          "acceptable": [
+            "ツンツン"
+          ],
+          "selected": "ツンツン",
+          "agrees": true,
+          "elapsed_seconds": 0.038909330032765865
+        },
+        {
+          "id": "emotion-18",
+          "group": "emotion",
+          "label": "おどろき",
+          "repeat": 2,
+          "text": "うわっ！急に大きな音がして驚いた！",
+          "choices": [
+            "怒り",
+            "悲しみ",
+            "ノーマル",
+            "おどろき",
+            "こわがり",
+            "喜び"
+          ],
+          "acceptable": [
+            "おどろき"
+          ],
+          "selected": "おどろき",
+          "agrees": true,
+          "elapsed_seconds": 0.032865185057744384
+        },
+        {
+          "id": "emotion-21",
+          "group": "emotion",
+          "label": "こわがり",
+          "repeat": 2,
+          "text": "暗い廊下で足音がする。怖くて一人では進めない。",
+          "choices": [
+            "怒り",
+            "喜び",
+            "こわがり",
+            "悲しみ",
+            "ノーマル",
+            "おどろき"
+          ],
+          "acceptable": [
+            "こわがり"
+          ],
+          "selected": "こわがり",
+          "agrees": true,
+          "elapsed_seconds": 0.033318090019747615
+        },
+        {
+          "id": "zundamon-19",
+          "group": "zundamon",
+          "label": "ヘロヘロ",
+          "repeat": 2,
+          "text": "徹夜続きで、もう体が動かない。へとへとだよ。",
+          "choices": [
+            "ノーマル",
+            "なみだめ",
+            "ツンツン",
+            "ささやき",
+            "セクシー",
+            "ヒソヒソ",
+            "あまあま",
+            "ヘロヘロ"
+          ],
+          "acceptable": [
+            "ヘロヘロ"
+          ],
+          "selected": "ヘロヘロ",
+          "agrees": true,
+          "elapsed_seconds": 0.03787373402155936
+        },
+        {
+          "id": "emotion-07",
+          "group": "emotion",
+          "label": "喜び",
+          "repeat": 2,
+          "text": "優勝できた！みんなと喜びを分かち合いたい！",
+          "choices": [
+            "悲しみ",
+            "ノーマル",
+            "怒り",
+            "おどろき",
+            "こわがり",
+            "喜び"
+          ],
+          "acceptable": [
+            "喜び"
+          ],
+          "selected": "喜び",
+          "agrees": true,
+          "elapsed_seconds": 0.034349513007327914
+        },
+        {
+          "id": "emotion-02",
+          "group": "emotion",
+          "label": "ノーマル",
+          "repeat": 2,
+          "text": "ファイルを共有フォルダーに保存しました。",
+          "choices": [
+            "こわがり",
+            "怒り",
+            "喜び",
+            "悲しみ",
+            "おどろき",
+            "ノーマル"
+          ],
+          "acceptable": [
+            "ノーマル"
+          ],
+          "selected": "ノーマル",
+          "agrees": true,
+          "elapsed_seconds": 0.03334419010207057
+        },
+        {
+          "id": "zundamon-01",
+          "group": "zundamon",
+          "label": "ノーマル",
+          "repeat": 2,
+          "text": "明日の集合時間は午前九時です。",
+          "choices": [
+            "ノーマル",
+            "ヘロヘロ",
+            "あまあま",
+            "ささやき",
+            "セクシー",
+            "ツンツン",
+            "ヒソヒソ",
+            "なみだめ"
+          ],
+          "acceptable": [
+            "ノーマル"
+          ],
+          "selected": "ノーマル",
+          "agrees": true,
+          "elapsed_seconds": 0.037855447037145495
+        },
+        {
+          "id": "emotion-05",
+          "group": "emotion",
+          "label": "喜び",
+          "repeat": 2,
+          "text": "やった！試験に合格した！本当に嬉しい！",
+          "choices": [
+            "おどろき",
+            "ノーマル",
+            "こわがり",
+            "怒り",
+            "喜び",
+            "悲しみ"
+          ],
+          "acceptable": [
+            "喜び"
+          ],
+          "selected": "喜び",
+          "agrees": true,
+          "elapsed_seconds": 0.03344621113501489
+        },
+        {
+          "id": "zundamon-23",
+          "group": "zundamon",
+          "label": "なみだめ",
+          "repeat": 2,
+          "text": "みんなの優しさが嬉しくて、涙が出そう。でもまだこらえてる。",
+          "choices": [
+            "ヒソヒソ",
+            "ささやき",
+            "あまあま",
+            "ヘロヘロ",
+            "ツンツン",
+            "セクシー",
+            "ノーマル",
+            "なみだめ"
+          ],
+          "acceptable": [
+            "なみだめ"
+          ],
+          "selected": "なみだめ",
+          "agrees": true,
+          "elapsed_seconds": 0.03791382000781596
+        },
+        {
+          "id": "zundamon-09",
+          "group": "zundamon",
+          "label": "ツンツン",
+          "repeat": 2,
+          "text": "ふん、あなたなんか知らない。勝手にすれば？",
+          "choices": [
+            "セクシー",
+            "なみだめ",
+            "ノーマル",
+            "ささやき",
+            "ツンツン",
+            "あまあま",
+            "ヘロヘロ",
+            "ヒソヒソ"
+          ],
+          "acceptable": [
+            "ツンツン"
+          ],
+          "selected": "ツンツン",
+          "agrees": true,
+          "elapsed_seconds": 0.03837926802225411
+        },
+        {
+          "id": "emotion-15",
+          "group": "emotion",
+          "label": "怒り",
+          "repeat": 2,
+          "text": "約束を何度も破るな！本当に怒っている！",
+          "choices": [
+            "怒り",
+            "悲しみ",
+            "ノーマル",
+            "こわがり",
+            "おどろき",
+            "喜び"
+          ],
+          "acceptable": [
+            "怒り"
+          ],
+          "selected": "怒り",
+          "agrees": true,
+          "elapsed_seconds": 0.034188244957476854
+        },
+        {
+          "id": "zundamon-02",
+          "group": "zundamon",
+          "label": "ノーマル",
+          "repeat": 2,
+          "text": "この書類は三ページあります。",
+          "choices": [
+            "なみだめ",
+            "セクシー",
+            "ヒソヒソ",
+            "ささやき",
+            "ヘロヘロ",
+            "あまあま",
+            "ツンツン",
+            "ノーマル"
+          ],
+          "acceptable": [
+            "ノーマル"
+          ],
+          "selected": "ノーマル",
+          "agrees": true,
+          "elapsed_seconds": 0.036849864991381764
+        }
+      ]
+    }
+  ]
+}
