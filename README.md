@@ -46,3 +46,7 @@ docker compose run --rm --no-deps -v "$PWD:/app:ro" bot python -m unittest disco
 
 - 音声合成: [VOICEVOX](https://voicevox.hiroshiba.jp/)
 - VOICEVOX: ずんだもん
+
+## Docker内OllamaのGPU検証
+
+本番Botを切り替えず、Docker Desktop＋RX 9070 XTで試す独立構成とWindows版との96件比較は [検証手順・結果](docs/docker-ollama-dxg.md) を参照してください。

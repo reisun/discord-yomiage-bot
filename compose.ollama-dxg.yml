@@ -1,0 +1,42 @@
+# Standalone experiment: never combine with docker-compose.yml.
+name: yomiage-ollama-dxg-test
+services:
+  ollama:
+    build:
+      context: experiments/ollama-dxg
+    devices:
+      - /dev/dxg:/dev/dxg
+    volumes:
+      - type: bind
+        source: /usr/lib/wsl/lib/libdxcore.so
+        target: /usr/lib/libdxcore.so
+        read_only: true
+        bind:
+          create_host_path: false
+      - models:/root/.ollama
+    environment:
+      HSA_ENABLE_DXG_DETECTION: "1"
+      OLLAMA_DEBUG: "1"
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_CONTEXT_LENGTH: "8192"
+      OLLAMA_KEEP_ALIVE: "10m"
+    ports:
+      - "127.0.0.1:11435:11434"
+    restart: "no"
+  benchmark:
+    profiles: [tools]
+    build: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    entrypoint: [python, scripts/compare_ollama.py]
+    command:
+      - --host
+      - http://ollama:11434
+      - --target
+      - systemone=tev1:0.8b
+      - --output
+      - docs/benchmarks/docker-dxg-2026-12-01.json
+    restart: "no"
+volumes:
+  models:

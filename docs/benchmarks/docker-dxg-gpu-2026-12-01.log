@@ -1,0 +1,6 @@
+ollama-1  | time=2026-12-01T10:28:22.418Z level=DEBUG source=amd.go:160 msg="linux rocm device refinement unavailable" error="open /sys/class/kfd/kfd/topology/nodes: no such file or directory"
+ollama-1  | time=2026-12-01T10:28:22.718Z level=DEBUG source=amd.go:160 msg="linux rocm device refinement unavailable" error="open /sys/class/kfd/kfd/topology/nodes: no such file or directory"
+ollama-1  | time=2026-12-01T10:28:22.720Z level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=ROCm compute=gfx1201 name=ROCm0 description="AMD Radeon RX 9070 XT" libdirs=ollama,rocm_v7_2 driver=0.0 pci_id=0000:0c:00.0 type=discrete total="15.9 GiB" available="13.2 GiB"
+ollama-1  | time=2026-12-01T10:28:39.802Z level=DEBUG source=amd.go:160 msg="linux rocm device refinement unavailable" error="open /sys/class/kfd/kfd/topology/nodes: no such file or directory"
+ollama-1  | load_tensors: offloaded 26/26 layers to GPU
+ollama-1  | load_tensors:        ROCm0 model buffer size =   763.78 MiB
