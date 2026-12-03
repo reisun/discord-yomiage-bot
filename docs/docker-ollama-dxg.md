@@ -1,10 +1,12 @@
-# RX 9070 XT / Docker Desktop Ollama検証
+# RX 9070 XT / Docker Desktop Ollama検証記録
+
+この文書は2026-12-01の移行前検証の記録です。現在は同一Compose内のOllamaを本番利用しており、通常運用は [接続・運用設計](ollama-connection.md) を参照してください。検証用コンテナ・モデルvolume・専用イメージ・ネットワークは検証後に削除済みです。以下の構成・コマンドは、必要時に検証環境を再構築するための履歴であり、通常の起動手順ではありません。
 
 ## 結論（2026-12-01）
 
 Windows版Ollamaを推論サーバーとして使わず、Docker Desktop内のOllamaでRX 9070 XTを使ったDecision APIが動作した。WSLの `/dev/kfd` は存在しないため、AMD ROCDXGをコンテナ内に導入し `/dev/dxg` と `libdxcore.so` を利用した。ホストへのパッケージ追加、Windows SDK・`/mnt/c` の参照は不要。
 
-稼働中Botの設定・コンテナ・Windows版Ollamaは変更していない。検証後は専用Ollamaを停止し、モデル用volumeと検証イメージを再実行用に残す。Windows版Ollamaプロセスへの依存はないが、WindowsのAMD GPUドライバ、WSL GPU-PV、Docker Desktopには依存する。
+稼働中Botの設定・コンテナ・Windows版Ollamaは変更していない。検証終了時点では専用Ollamaを停止してモデル用volumeと検証イメージを保持したが、本番移行後にこれらの検証用リソースは削除した。Windows版Ollamaプロセスへの依存はないが、WindowsのAMD GPUドライバ、WSL GPU-PV、Docker Desktopには依存する。
 
 ## 構成
 
