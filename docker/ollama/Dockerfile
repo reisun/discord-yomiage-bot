@@ -6,3 +6,7 @@ RUN dpkg-deb -x /tmp/rocdxg.deb / && \
     mkdir -p /usr/share/rocdxg && \
     cp /opt/rocm/share/rocdxg/dids.conf /usr/share/rocdxg/dids.conf
 ENV HSA_ENABLE_DXG_DETECTION=1
+
+COPY --chmod=755 start.sh /usr/local/bin/start-ollama
+ENTRYPOINT ["/usr/local/bin/start-ollama"]
+CMD ["serve"]
