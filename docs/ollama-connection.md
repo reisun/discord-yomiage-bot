@@ -4,7 +4,7 @@
 
 Botは同一ComposeのOllamaサービス `http://ollama:11434` を呼ぶ。`OLLAMA_HOST` で上書き可能。RX 9070 XTはDocker Desktop＋WSLの `/dev/dxg` とread-onlyの `libdxcore.so` を介し、ROCm＋ROCDXGで利用する。Windows版Ollamaプロセス・内部プロキシ・共有ネットワークは不要。Windows AMDドライバとWSLは引き続き必要。
 
-OllamaはAPIをホストへ公開せず、専用volume `ollama-models` にモデルを保持する。healthcheck成功後、`ollama-init` が `OLLAMA_MODEL`（既定 `tev1:0.8b`）の存在を確認し、不在時だけpullする。成功後にBotが起動する。モデル取得に失敗した初回はBotを起動せず、原因を直して `docker compose up -d` を再実行する。既存モデルがあれば起動時のregistry接続は不要。サーバーのhealthcheckはHTTP応答確認に相当する `ollama list` であり、GPU動作やモデル推論の保証ではない。
+OllamaはAPIをホストへ公開せず、専用volume `ollama-models` にモデルを保持する。Ollamaコンテナ内の起動スクリプトがサーバーを起動し、`OLLAMA_MODEL`（既定 `tev1:0.8b`）の存在を確認、不在時だけpullする。healthcheckは指定モデルを参照できることを確認し、成功後にBotが起動する。専用のinitコンテナは使用しない。取得失敗時はOllamaの起動処理が失敗して再起動され、Botは準備完了を待つ。原因を直して `docker compose up -d` を再実行する。既存モデルがあれば起動時のregistry接続は不要。healthcheckはGPU推論の保証ではない。
 
 共通イメージのDockerfileは `docker/ollama/Dockerfile`。Ollama 0.40.16のdigestとROCDXG v1.2.2のchecksumを固定する。GPU詳細と初回の比較結果は [検証記録](docker-ollama-dxg.md) を参照。
 
@@ -34,8 +34,8 @@ OllamaはAPIをホストへ公開せず、専用volume `ollama-models` にモデ
 
 1. `docker compose config --quiet`、READMEのunittest、`git diff --check` を行う。
 2. 現在のBotイメージID・commit・モデル/APIモード・接続先を記録する。
-3. `docker compose build ollama`、`docker compose up -d ollama ollama-init` でモデル準備まで行う。
-4. `docker compose logs ollama-init` で成功、OllamaログでRX 9070 XT/gfx1201/ROCm、推論後に `ollama ps` で100% GPUを確認する。
+3. `docker compose build ollama`、`docker compose up -d ollama` でモデル準備まで行う。
+4. `docker compose logs ollama` でモデル準備完了、同ログでRX 9070 XT/gfx1201/ROCm、推論後に `ollama ps` で100% GPUを確認する。
 5. `.env` の `OLLAMA_HOST=http://ollama:11434`、`OLLAMA_MODEL=tev1:0.8b` を設定し、`docker compose up -d --build --no-deps bot` でBotを更新する。
 6. warmup・Bot readyと、Bot内からのスタイル判定およびVOICEVOX音声生成を確認する。
 
@@ -69,3 +69,11 @@ docker compose run --rm --no-deps -v "$PWD:/app" --user "$(id -u):$(id -g)" bot 
 実際のBotコンテナ内のクライアントと `_get_speaker` を用い、「寂しいのだ」→ずんだもん・なみだめ（speaker 76）で57,388 bytes、「会議は明日なのだ」→ノーマル（speaker 3）で68,140 bytesのRIFF/WAVをVOICEVOXから生成した。これはVCでの音声再生を伴わない経路確認であり、実際のDiscord投稿から再生完了までを確認したものではない。
 
 切り替え後の既存96件は有効応答・750ms以内とも96/96、期待スタイル一致率91.7%、p95約34ms。全結果は `docs/benchmarks/compose-ollama-2026-12-02.json`。既存17テスト・Compose設定・差分チェックも成功。VOICEVOXとWindows版Ollamaは停止・再起動していない。Windows版のモデルは使われなくなると既存keep_alive期限後にアンロードされる。本構成ではWindows版Ollamaの起動は不要。
+
+## 起動処理の統合
+
+Ollamaのサーバー起動・モデル確認・必要時の取得は `docker/ollama/start.sh` に統合した。`ollama-init` は廃止し、BotはOllamaのモデル準備完了をhealthcheckで待つ。既存volumeとモデルはそのまま利用する。古い停止済みinitコンテナは `docker rm discord-yomiage-bot-ollama-init-1` で削除できる。
+
+2026-12-04反映時、既存モデルを再取得せず `Ollama model already available` → `Ollama model ready` → healthyとなることを確認。Bot内から `tev1:0.8b` のsystemone正常応答と100% GPU利用を確認し、停止済みの旧initコンテナを削除した。未取得時のpull・pull失敗時のサーバー終了・取得済みモデルのスキップ・SIGTERM処理は起動スクリプトのテストで確認し、既存分を含む20テストが成功。初期化専用コンテナや新しいvolumeは作成していない。
+
+起動処理統合前のOllamaイメージは `sha256:6e32bfaac4d1a8137c998b56113dcb4bfd06a95c4302f599af82b31b4af847ca`。復旧時はローカルoverrideのOllama `image` にこの旧版を明示して `--no-build --no-deps ollama` で戻せる。モデルvolumeは変更・削除しない。

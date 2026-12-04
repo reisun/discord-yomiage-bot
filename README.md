@@ -7,7 +7,7 @@ Discord テキストチャンネルのメッセージを VOICEVOX で音声合�
 1. `.env.example` を `.env` にコピーし、`DISCORD_TOKEN` を設定
 2. Docker DesktopのWSLバックエンドで `/dev/dxg` と `/usr/lib/wsl/lib/libdxcore.so` があることを確認する（RX 9070 XT）
 3. `.env` の `OLLAMA_HOST=http://ollama:11434`、`OLLAMA_API_MODE=systemone`、`OLLAMA_MODEL=tev1:0.8b` を設定する
-4. `docker compose up -d --build` で起動。Ollamaが正常になるまで待ち、初回はモデルを自動取得してからBotを起動する
+4. `docker compose up -d --build` で起動。Ollamaが正常になるまで待ち、Ollamaコンテナ内で初回モデル取得を済ませてからBotを起動する（専用initコンテナは不要）
 
 ## Ollama 接続
 
