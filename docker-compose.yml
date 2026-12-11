@@ -23,19 +23,13 @@ services:
     image: discord-yomiage-ollama:0.40.16-dxg
     build:
       context: docker/ollama
-    devices:
-      - /dev/dxg:/dev/dxg
     volumes:
-      - type: bind
-        source: /usr/lib/wsl/lib/libdxcore.so
-        target: /usr/lib/libdxcore.so
-        read_only: true
-        bind:
-          create_host_path: false
       - ollama-models:/root/.ollama
     environment:
       OLLAMA_MODEL: ${OLLAMA_MODEL:-tev1:0.8b}
-      HSA_ENABLE_DXG_DETECTION: "1"
+      HSA_ENABLE_DXG_DETECTION: "0"
+      CUDA_VISIBLE_DEVICES: "-1"
+      ROCR_VISIBLE_DEVICES: "-1"
       OLLAMA_NO_CLOUD: "1"
       OLLAMA_CONTEXT_LENGTH: "8192"
       OLLAMA_KEEP_ALIVE: "10m"
