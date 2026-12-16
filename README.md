@@ -4,14 +4,21 @@ Discord テキストチャンネルのメッセージを VOICEVOX で音声合�
 
 ## セットアップ
 
-1. `.env.example` を `.env` にコピーし、`DISCORD_TOKEN` を設定
-2. Docker DesktopのWSLバックエンドで `/dev/dxg` と `/usr/lib/wsl/lib/libdxcore.so` があることを確認する（RX 9070 XT）
-3. `.env` の `OLLAMA_HOST=http://ollama:11434`、`OLLAMA_API_MODE=systemone`、`OLLAMA_MODEL=tev1:0.8b` を設定する
-4. `docker compose up -d --build` で起動。Ollamaが正常になるまで待ち、Ollamaコンテナ内で初回モデル取得を済ませてからBotを起動する（専用initコンテナは不要）
+1. Docker Compose 2.20.0 以降を使用します。初回だけ `.env.example` を `.env` にコピーし、`DISCORD_TOKEN` を設定します。
+2. 下表に従って `.env` の2項目を設定します。既存の設定で内蔵版を使い続ける場合も `COMPOSE_PROFILES=ollama` を追加してください。
+3. `docker compose up -d --build` で起動します。通常構成では GPU や WSL は不要です。
 
 ## Ollama 接続
 
-Bot・VOICEVOX・Ollamaを同じComposeの別サービスとして起動します。Botは `http://ollama:11434` に接続し、Windows版Ollamaは不要です。OllamaのAPIポートはホストに公開しません。モデルは専用volumeに保持し、既存モデルがあれば起動時の再ダウンロードはしません。
+| 構成 | .env のプロファイル | .env の接続先 |
+|---|---|---|
+| 内蔵（設定例の既定） | `COMPOSE_PROFILES=ollama` | `OLLAMA_HOST=http://ollama:11434` |
+| 外部 | `COMPOSE_PROFILES=` | `OLLAMA_HOST=http://host.docker.internal:11434` など、Bot から届く URL |
+| 無効 | `COMPOSE_PROFILES=` | `OLLAMA_HOST=` |
+
+無効時も空の設定行を残してください。Bot は Ollama に接続せず、話し方は指定したスタイルか、選択したボイスのノーマル（なければ先頭）です。外部利用時はあらかじめ接続先のモデルと API を準備します。外部と無効の構成では Bot と VOICEVOX だけが起動します。
+
+内蔵版では Ollama のモデル準備後に Bot を起動します。API はホストに公開せず、モデルは専用ボリュームに保持します。内蔵版から切り替える場合は旧サービスが残るため、設定変更後に `docker compose up -d --build bot` で Bot の起動を確認し、`docker compose --profile ollama stop ollama` を実行してください。モデルは削除されません。
 
 自動判定は `/v1/systemone` に「ノーマル」を含む候補を渡し、通信失敗・不正出力・0.75秒タイムアウト時は通常スタイルへ戻ります。明示したスタイルは優先します。接続先は `.env` の `OLLAMA_HOST` で上書きできます。
 
@@ -49,6 +56,6 @@ docker compose run --rm --no-deps -v "$PWD:/app:ro" bot python -m unittest disco
 
 ## Ollamaの運用・検証記録
 
-現在は同じDocker Compose内のOllamaを本番利用しています。起動・動作確認・復旧手順は [接続・運用設計](docs/ollama-connection.md) を参照してください。
+起動・動作確認・復旧手順は [接続・運用設計](docs/ollama-connection.md) を参照してください。
 
 [Windows版との比較記録](docs/docker-ollama-dxg.md) は本番移行前の検証履歴です。検証用コンテナ・volume・専用イメージ・ネットワークは削除済みで、通常運用で検証用Composeを起動する必要はありません。

@@ -2,7 +2,9 @@
 
 ## 接続先
 
-Botは同一ComposeのOllamaサービス `http://ollama:11434` を呼ぶ。`OLLAMA_HOST` で上書き可能。RX 9070 XTはDocker Desktop＋WSLの `/dev/dxg` とread-onlyの `libdxcore.so` を介し、ROCm＋ROCDXGで利用する。Windows版Ollamaプロセス・内部プロキシ・共有ネットワークは不要。Windows AMDドライバとWSLは引き続き必要。
+[README の切り替え表](../README.md#ollama-接続) を参照。内蔵版は CPU 設定で、`ollama` プロファイル有効時だけ起動する。外部利用時もプロファイルを無効にし、Bot からアクセスできる URL を指定する。外部への自動切り替えは行わない。接続先を空にするとクライアントを生成せず、ウォームアップ、常駐維持、スタイル推論をすべて省略する。以下の推論手順は有効時だけ適用する。
+
+### 内蔵版
 
 OllamaはAPIをホストへ公開せず、専用volume `ollama-models` にモデルを保持する。Ollamaコンテナ内の起動スクリプトがサーバーを起動し、`OLLAMA_MODEL`（既定 `tev1:0.8b`）の存在を確認、不在時だけpullする。healthcheckは指定モデルを参照できることを確認し、成功後にBotが起動する。専用のinitコンテナは使用しない。取得失敗時はOllamaの起動処理が失敗して再起動され、Botは準備完了を待つ。原因を直して `docker compose up -d` を再実行する。既存モデルがあれば起動時のregistry接続は不要。healthcheckはGPU推論の保証ではない。
 
@@ -34,14 +36,9 @@ OllamaはAPIをホストへ公開せず、専用volume `ollama-models` にモデ
 
 1. `docker compose config --quiet`、READMEのunittest、`git diff --check` を行う。
 2. 現在のBotイメージID・commit・モデル/APIモード・接続先を記録する。
-3. `docker compose build ollama`、`docker compose up -d ollama` でモデル準備まで行う。
-4. `docker compose logs ollama` でモデル準備完了、同ログでRX 9070 XT/gfx1201/ROCm、推論後に `ollama ps` で100% GPUを確認する。
-5. `.env` の `OLLAMA_HOST=http://ollama:11434`、`OLLAMA_MODEL=tev1:0.8b` を設定し、`docker compose up -d --build --no-deps bot` でBotを更新する。
-6. warmup・Bot readyと、Bot内からのスタイル判定およびVOICEVOX音声生成を確認する。
-
-Windows版へ戻す場合は `.env` を `OLLAMA_HOST=http://host.docker.internal:11434`、`OLLAMA_MODEL=tev1:0.8b`、`OLLAMA_API_MODE=systemone` にし、`docker compose up -d --no-deps bot` を実行する。Ollamaサービスは `docker compose stop ollama` で停止できる。Botコードも戻す必要があれば、旧イメージをローカルoverrideの `image` に指定して `--no-build --no-deps bot` で起動する。volumeやWindows側モデルを削除する必要はない。
-
-2026-12-02の切り替え前イメージ: `sha256:feffdb78208bc61e905163c75326c6f7d3bf1b6c78ab566ea8cae91e0f0b22e5`。切り替え前commit: `37a4200`。モデルとAPIモードは変更しない。
+3. README の構成を選び、`docker compose config --services` で内蔵版だけに ollama が含まれることを確認する。
+4. `docker compose up -d --build bot` の後に Bot ready と VOICEVOX の音声合成を確認する。無効時は起動ログに `Ollama disabled` があり、自動判定の代わりに通常スタイルが使われる。明示したスタイルは維持される。
+5. 内蔵版から外部または無効へ切り替えた場合は `docker compose --profile ollama stop ollama` で旧サービスを止める。内蔵版に戻す場合は README の2項目を戻して `docker compose up -d` し、モデル準備と warmup を確認する。
 
 ## 比較の再実行
 
