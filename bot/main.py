@@ -25,12 +25,15 @@ intents.voice_states = True
 
 bot = commands.Bot(command_prefix="!", intents=intents)
 voicevox = VoicevoxClient(host=VOICEVOX_HOST)
-ollama = OllamaClient(host=OLLAMA_HOST)
+ollama = OllamaClient(host=OLLAMA_HOST) if OLLAMA_HOST.strip() else None
 
 
 @bot.event
 async def on_ready():
-    await ollama.warmup()
+    if ollama is not None:
+        await ollama.warmup()
+    else:
+        logger.info("Ollama disabled; using VOICEVOX without inference")
     await setup_yomiage(bot, voicevox, ollama, DEFAULT_SPEAKER_ID)
     for guild in bot.guilds:
         bot.tree.copy_global_to(guild=guild)

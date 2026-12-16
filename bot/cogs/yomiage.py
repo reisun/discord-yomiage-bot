@@ -82,7 +82,7 @@ class YomiageCog(commands.Cog):
         self,
         bot: commands.Bot,
         voicevox: VoicevoxClient,
-        ollama: OllamaClient,
+        ollama: OllamaClient | None,
         default_speaker: int,
     ):
         self.bot = bot
@@ -153,6 +153,10 @@ class YomiageCog(commands.Cog):
                 return sid
             return self.default_speaker
 
+        if self.ollama is None:
+            normal = self._fallback_speaker_id(speakers, voice_name)
+            return normal if normal is not None else self.default_speaker
+
         # Auto style
         for sp in speakers:
             if sp["name"] == voice_name:
@@ -185,7 +189,8 @@ class YomiageCog(commands.Cog):
         if self._player_task:
             self._player_task.cancel()
         await self.voicevox.close()
-        await self.ollama.close()
+        if self.ollama is not None:
+            await self.ollama.close()
 
     async def _player_loop(self):
         while True:
@@ -258,7 +263,7 @@ class YomiageCog(commands.Cog):
         await interaction.followup.send("👋 退出しました。")
 
     @app_commands.command(name="yo_voice", description="自分の読み上げボイスを変更します")
-    @app_commands.describe(voice="ボイス名", style="話し方（「自動」でLLMが自動選択）")
+    @app_commands.describe(voice="ボイス名", style="話し方（自動判定が有効な場合は「自動」も選択可能）")
     async def yo_voice(self, interaction: discord.Interaction, voice: str, style: str):
         try:
             speakers = await self._fetch_speakers()
@@ -281,6 +286,11 @@ class YomiageCog(commands.Cog):
             return
 
         if style == "自動":
+            if self.ollama is None:
+                await interaction.response.send_message(
+                    "自動判定は無効です。話し方を指定してください。", ephemeral=True
+                )
+                return
             self._user_voice.setdefault(interaction.guild_id, {})[interaction.user.id] = voice
             self._user_style.setdefault(interaction.guild_id, {})[interaction.user.id] = None
             await interaction.response.send_message(
@@ -330,7 +340,7 @@ class YomiageCog(commands.Cog):
         except Exception:
             return []
         voice_value = interaction.namespace.voice
-        styles: list[str] = ["自動"]
+        styles: list[str] = ["自動"] if self.ollama is not None else []
         if voice_value:
             for sp in speakers:
                 if sp["name"] == voice_value:
@@ -415,7 +425,7 @@ class YomiageCog(commands.Cog):
 async def setup(
     bot: commands.Bot,
     voicevox: VoicevoxClient,
-    ollama: OllamaClient,
+    ollama: OllamaClient | None,
     default_speaker: int,
 ):
     await bot.add_cog(YomiageCog(bot, voicevox, ollama, default_speaker))

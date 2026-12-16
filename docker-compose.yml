@@ -12,14 +12,16 @@ services:
         condition: service_started
       ollama:
         condition: service_healthy
+        required: false
     env_file:
       - .env
     environment:
       - VOICEVOX_HOST=http://voicevox-engine:50021
-      - OLLAMA_HOST=${OLLAMA_HOST:-http://ollama:11434}
+      - OLLAMA_HOST=${OLLAMA_HOST-http://ollama:11434}
     restart: unless-stopped
 
   ollama:
+    profiles: ["ollama"]
     image: discord-yomiage-ollama:0.40.16-dxg
     build:
       context: docker/ollama
