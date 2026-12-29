@@ -26,6 +26,22 @@ Discord テキストチャンネルのメッセージを VOICEVOX で音声合�
 
 接続方式・確認・復旧手順は [Ollama 接続設計](docs/ollama-connection.md) を参照してください。
 
+## Python 依存の管理
+
+`pyproject.toml` と `uv.lock` を一緒に Git 管理します。通常のビルドでは `uv sync --locked --no-dev --group image-tools` を使います。定義とロックが合わない場合はビルドを停止します。仮想環境は `/opt/venv` に置き、`/app` をマウントしたテスト時も同じ Python を使います。起動時には依存を更新しません。
+
+移行時の基準は Python 3.11.18、discord.py 2.7.1、davey 0.1.5 です。davey 0.2.1 では合成に成功しても Discord で音声が届かず、0.1.5 に戻すと復旧したため明示的に固定しています。`image-tools` は稼働版のパッケージ管理ツールを維持するためのグループです。
+
+依存更新は機能変更と分けます。以下は稼働中の Bot に触れず、現在の Bot イメージに含まれる uv で指定パッケージだけを更新する例です。初回や uv 移行前の環境では、先に下記の検証用イメージを作成します。
+
+~~~sh
+docker build -t discord-yomiage-bot:check .
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/app" discord-yomiage-bot:check uv lock --upgrade-package aiohttp
+git diff -- pyproject.toml uv.lock
+~~~
+
+更新後は再ビルドとテストを実施します。音声関連の更新では実際の Discord ボイスチャンネルで読み上げを確認します。Python と uv のイメージは Dockerfile のタグとダイジェストを併せて更新します。APT で取得する FFmpeg などは uv.lock の対象外です。
+
 ## 検証
 
 ```bash
